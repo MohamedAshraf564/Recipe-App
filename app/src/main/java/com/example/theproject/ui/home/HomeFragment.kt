@@ -10,14 +10,16 @@ import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
 import androidx.navigation.NavOptions
 import androidx.navigation.fragment.findNavController
+import androidx.recyclerview.widget.RecyclerView
 import com.example.theproject.R
+import com.example.theproject.Search.Meal
+import com.example.theproject.Search.MealAdapter
 import com.example.theproject.ui.auth.AuthViewModel
 import com.example.theproject.ui.auth.AuthViewModelFactory
 
 class HomeFragment : Fragment() {
 
     private lateinit var viewModel: AuthViewModel
-
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
         val root = inflater.inflate(R.layout.fragment_home, container, false)
 

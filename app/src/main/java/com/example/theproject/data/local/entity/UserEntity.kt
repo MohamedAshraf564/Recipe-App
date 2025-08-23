@@ -1,4 +1,4 @@
-package com.example.theproject.data.local
+package com.example.theproject.data.local.entity
 
 import androidx.room.Entity
 import androidx.room.PrimaryKey

@@ -4,7 +4,7 @@ import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.theproject.data.local.UserEntity
+import com.example.theproject.data.local.entity.UserEntity
 import com.example.theproject.data.prefs.Prefs
 import com.example.theproject.data.repository.UserRepository
 import kotlinx.coroutines.Dispatchers
