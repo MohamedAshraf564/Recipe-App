@@ -17,6 +17,7 @@ glide="4.16.0"
 roomVersion = "2.7.2"
 kapt = "1.8.0"
 lottie = "6.3.0"
+recyclerview = "1.4.0"
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
 junit = { group = "junit", name = "junit", version.ref = "junit" }
@@ -36,6 +37,7 @@ room-runtime ={group="androidx.room",name="room-runtime",version.ref="roomVersio
 room-ktx ={group="androidx.room",name="room-ktx",version.ref="roomVersion"}
 room-compiler={group="androidx.room",name="room-compiler",version.ref="roomVersion"}
 lottie = {group="com.airbnb.android",name="lottie",version.ref="lottie"}
+androidx-recyclerview = { group = "androidx.recyclerview", name = "recyclerview", version.ref = "recyclerview" }
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
 kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }

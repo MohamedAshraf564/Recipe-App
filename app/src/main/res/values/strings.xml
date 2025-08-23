@@ -2,4 +2,13 @@
     <string name="app_name">Theproject</string>
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="meal_name">Meal Name</string>
+    <string name="search_recipes">Search recipes</string>
+    <string name="meal_name2">Meal Name</string>
+    <string name="search_recipes2">Search recipes</string>
+    <string name="meal_title">Meal Title</string>
+    <string name="instructions_will_appear_here">Instructions will appear here...</string>
+    <string name="add_to_favorites">Add to Favorites</string>
+    <string name="recipe_details">Recipe Details</string>
+    <string name="search">Search</string>
 </resources>
