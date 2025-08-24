@@ -13,10 +13,27 @@ interface API {
     suspend fun searchMeals(
         @Query("s")
         query: String
-    ): Response<SearchMeals>
+    ): SearchMeals
+    @GET("filter.php")
+    suspend fun filterByCategory(
+        @Query("c")
+        category: String
+    ): SearchMeals
+
+    @GET("filter.php")
+    suspend fun filterByIngredient(
+        @Query("i")
+        ingredient: String
+    ): SearchMeals
+
+    @GET("filter.php")
+    suspend fun filterByCountry(
+        @Query("a")
+        area: String
+    ): SearchMeals
     @GET("lookup.php")
-    fun getMealById(
+    suspend fun getMealDetails(
         @Query("i")
         mealId: String
-    ): Response<SearchMeals>
+    ): SearchMeals
 }

@@ -54,4 +54,10 @@ data class Meal(
     val strSource: String,
     val strTags: String,
     val strYoutube: String
-)
+){
+    fun getIngredient(index: Int): String? =
+        this::class.members.firstOrNull { it.name == "strIngredient$index" }?.call(this) as? String
+
+    fun getMeasure(index: Int): String? =
+        this::class.members.firstOrNull { it.name == "strMeasure$index" }?.call(this) as? String
+}
