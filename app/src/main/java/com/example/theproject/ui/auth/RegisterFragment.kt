@@ -27,8 +27,6 @@ class RegisterFragment : Fragment() {
         val emailInput = root.findViewById<EditText>(R.id.inputEmail)
         val passwordInput = root.findViewById<EditText>(R.id.inputPassword)
         val submitBtn = root.findViewById<Button>(R.id.btnSubmitRegister)
-
-        // ViewModel
         val factory = AuthViewModelFactory(requireContext())
         viewModel = ViewModelProvider(requireActivity(), factory).get(AuthViewModel::class.java)
 
@@ -37,30 +35,62 @@ class RegisterFragment : Fragment() {
             val email = emailInput.text.toString().trim()
             val password = passwordInput.text.toString()
 
-            if (username.isEmpty() || email.isEmpty() || password.isEmpty()) {
-                Toast.makeText(requireContext(), "All fields are required", Toast.LENGTH_SHORT).show()
-                return@setOnClickListener
-            }
-            if (!Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
-                Toast.makeText(requireContext(), "Invalid email", Toast.LENGTH_SHORT).show()
-                return@setOnClickListener
-            }
-            if (password.length < 6) {
-                Toast.makeText(requireContext(), "Password must be >= 6 chars", Toast.LENGTH_SHORT).show()
-                return@setOnClickListener
+            var hasError = false
+
+            // Username
+            if (username.isEmpty()) {
+                usernameInput.error = "Username is required"
+                hasError = true
+            } else if (username.length < 3) {
+                usernameInput.error = "Username must be at least 3 characters"
+                hasError = true
+            } else if (username.length > 20) {
+                usernameInput.error = "Username must not exceed 20 characters"
+                hasError = true
             }
 
-            viewModel.register(username, email, password)
+            if (email.isEmpty()) {
+                emailInput.error = "Email is required"
+                hasError = true
+            } else if (!Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
+                emailInput.error = "Invalid email address"
+                hasError = true
+            } else {
+                emailInput.error = null
+            }
+            if (password.isEmpty()) {
+                passwordInput.error = "Password is required"
+                hasError = true
+            } else if (password.length < 8) {
+                passwordInput.error = "Password must be at least 8 characters"
+                hasError = true
+            } else if (!password.any { it.isUpperCase() }) {
+                passwordInput.error = "Must contain at least one uppercase letter"
+                hasError = true
+            } else if (!password.any { it.isLowerCase() }) {
+                passwordInput.error = "Must contain at least one lowercase letter"
+                hasError = true
+            } else if (!password.any { it.isDigit() }) {
+                passwordInput.error = "Must contain at least one digit"
+                hasError = true
+            } else if (!password.any { "!@#\$%^&*()-_=+[]{}|;:'\",.<>?/`~".contains(it) }) {
+                passwordInput.error = "Must contain at least one special character"
+                hasError = true
+            }
+
+            if (!hasError) {
+                viewModel.register(username, email, password)
+            }
         }
 
         viewModel.registerResult.observe(viewLifecycleOwner, Observer { result ->
-            result.onSuccess {
+            result?.onSuccess {
                 val navOptions = NavOptions.Builder()
-                    .setPopUpTo(R.id.startFragment, true)
+                    .setPopUpTo(R.id.loginFragment, true)
                     .build()
                 Toast.makeText(requireContext(), "Registered and logged in", Toast.LENGTH_SHORT).show()
                 findNavController().navigate(R.id.action_register_to_home,null, navOptions)
-            }.onFailure {
+            }?.onFailure {
                 Toast.makeText(requireContext(), it.message ?: "Register failed", Toast.LENGTH_SHORT).show()
             }
         })
