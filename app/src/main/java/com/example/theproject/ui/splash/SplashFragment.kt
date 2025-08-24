@@ -36,7 +36,7 @@ class SplashFragment : Fragment() {
                 findNavController().navigate(R.id.action_splash_to_home,null,navOptions)
 
             } else {
-                findNavController().navigate(R.id.action_splash_to_start,null,navOptions)
+                findNavController().navigate(R.id.loginFragment,null,navOptions)
             }
         }, MIN_DELAY_MS)
 

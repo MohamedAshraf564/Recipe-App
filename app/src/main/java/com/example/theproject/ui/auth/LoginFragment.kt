@@ -6,6 +6,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
 import android.widget.EditText
+import android.widget.TextView
 import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.Observer
@@ -24,7 +25,7 @@ class LoginFragment : Fragment() {
         val emailInput = root.findViewById<EditText>(R.id.inputEmail)
         val passwordInput = root.findViewById<EditText>(R.id.inputPassword)
         val submitBtn = root.findViewById<Button>(R.id.btnSubmitLogin)
-
+        val txtbtn = root.findViewById<TextView>(R.id.btnGoRegister)
         val factory = AuthViewModelFactory(requireContext())
         viewModel = ViewModelProvider(requireActivity(), factory).get(AuthViewModel::class.java)
 
@@ -43,15 +44,17 @@ class LoginFragment : Fragment() {
 
             viewModel.login(email, password)
         }
-
+        txtbtn.setOnClickListener {
+            findNavController().navigate(R.id.registerFragment)
+        }
         viewModel.loginResult.observe(viewLifecycleOwner, Observer { result ->
-            result.onSuccess {
+            result?.onSuccess {
                 val navOptions = NavOptions.Builder()
-                    .setPopUpTo(R.id.startFragment, true)
+                    .setPopUpTo(R.id.loginFragment, true)
                     .build()
                 Toast.makeText(requireContext(), "Welcome ${it.username}", Toast.LENGTH_SHORT).show()
                 findNavController().navigate(R.id.action_login_to_home,null, navOptions )
-            }.onFailure {
+            }?.onFailure {
                 Toast.makeText(requireContext(), it.message ?: "Login failed", Toast.LENGTH_SHORT).show()
             }
         })
