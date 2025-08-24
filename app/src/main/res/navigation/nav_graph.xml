@@ -43,13 +43,22 @@
         android:name="com.example.theproject.ui.search.SearchFragment"
         android:label="Search">
         <action
-            android:id="@+id/action_searchFragment_to_recipeDetailFragment"
+            android:id="@+id/action_searchFragment_to_mealDetailsFragment"
             app:destination="@id/recipeDetialFragment" />
     </fragment>
     <fragment
         android:id="@+id/recipeDetialFragment"
         android:name="com.example.theproject.ui.search.RecipeDetialFragment"
         android:label="fragment_recipe_detial"
-        tools:layout="@layout/fragment_recipe_detial" />
+        tools:layout="@layout/fragment_recipe_detial">
+        <argument
+            android:name="mealId"
+            app:argType="string" />
+    </fragment>
+    <fragment
+        android:id="@+id/profileFragment"
+        android:name="com.example.theproject.ProfileFragment"
+        android:label="fragment_profile"
+        tools:layout="@layout/fragment_profile" />
 
 </navigation>

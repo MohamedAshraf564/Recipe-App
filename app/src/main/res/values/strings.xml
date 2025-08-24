@@ -11,4 +11,15 @@
     <string name="add_to_favorites">Add to Favorites</string>
     <string name="recipe_details">Recipe Details</string>
     <string name="search">Search</string>
+    <string name="home">Home</string>
+    <string name="favorite">Favorite</string>
+    <string name="search2">Search</string>
+    <string name="profile">Profile</string>
+    <string name="special_meal_for_you">Special Meal For You</string>
+    <string name="meal_of_the_day">Meal Of The Day</string>
+    <string name="search3">Search...</string>
+    <string name="category">Category:</string>
+    <string name="ingredient">Ingredient:</string>
+    <string name="country">Country:</string>
+    <string name="ingredients">Ingredients:</string>
 </resources>
