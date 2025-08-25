@@ -21,6 +21,23 @@ class HomeFragment : Fragment() {
 
     private lateinit var viewModel: AuthViewModel
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
-        return inflater.inflate(R.layout.fragment_home, container, false)
+        val root = inflater.inflate(R.layout.fragment_home, container, false)
+
+        val tvWelcome = root.findViewById<TextView>(R.id.textWelcome)
+        val btnLogout = root.findViewById<Button>(R.id.btnLogout)
+
+        val factory = AuthViewModelFactory(requireContext())
+        viewModel = ViewModelProvider(requireActivity(), factory).get(AuthViewModel::class.java)
+
+        val name = viewModel.currentUsername() ?: "User"
+        tvWelcome.text = "Welcome, $name"
+
+        btnLogout.setOnClickListener {
+            viewModel.logout()
+            val opts = NavOptions.Builder().setPopUpTo(R.id.homeFragment, true).build()
+            findNavController().navigate(R.id.startFragment, null, opts)
+        }
+
+        return root
     }
 }
