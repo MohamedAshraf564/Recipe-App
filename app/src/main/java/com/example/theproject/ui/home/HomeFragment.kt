@@ -27,13 +27,12 @@ class HomeFragment : Fragment() {
         val factory = AuthViewModelFactory(requireContext())
         viewModel = ViewModelProvider(requireActivity(), factory).get(AuthViewModel::class.java)
 
-        val name = viewModel.currentUsername()
-        tvWelcome.text = "Welcome, $name"
+
 
         btnLogout.setOnClickListener {
             viewModel.logout()
             val opts = NavOptions.Builder().setPopUpTo(R.id.homeFragment, true).build()
-            findNavController().navigate(R.id.loginFragment, null, opts)
+
         }
 
         return root
