@@ -15,11 +15,11 @@ class AuthViewModel(
     private val prefs: Prefs
 ) : ViewModel() {
 
-    private val _registerResult = MutableLiveData<Result<Unit>>()
-    val registerResult: LiveData<Result<Unit>> = _registerResult
+    private val _registerResult = MutableLiveData<Result<Unit>?>()
+    val registerResult: LiveData<Result<Unit>?> = _registerResult
 
-    private val _loginResult = MutableLiveData<Result<UserEntity>>()
-    val loginResult: LiveData<Result<UserEntity>> = _loginResult
+    private val _loginResult = MutableLiveData<Result<UserEntity>?>()
+    val loginResult: LiveData<Result<UserEntity>?> = _loginResult
 
     fun register(username: String, email: String, password: String) {
         viewModelScope.launch(Dispatchers.IO) {
@@ -51,6 +51,8 @@ class AuthViewModel(
 
     fun logout() {
         prefs.clear()
+        _loginResult.postValue(null)
+        _registerResult.postValue(null)
     }
 
     fun isAlreadyLoggedIn(): Boolean = prefs.isLoggedIn
