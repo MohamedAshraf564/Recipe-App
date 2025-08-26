@@ -1,37 +1,73 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:padding="24dp"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:background="#DECBB5"
+    android:padding="24dp">
 
-    <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_horizontal"
+        android:orientation="vertical">
 
-        <TextView android:text="Login" android:textSize="22sp" android:textStyle="bold" android:layout_marginBottom="24dp" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+        <!-- Logo -->
+        <ImageView
+            android:id="@+id/logoImage"
+            android:layout_width="120dp"
+            android:layout_height="120dp"
+            android:layout_marginBottom="24dp"
+            android:contentDescription="App Logo"
+            android:scaleType="centerCrop"
+            android:src="@drawable/chefimage" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="24dp"
+            android:text="Login"
+            android:textColor="@android:color/black"
+            android:textSize="26sp"
+            android:textStyle="bold" />
 
         <EditText
             android:id="@+id/inputEmail"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/edittext_orange_border"
             android:hint="Email"
             android:inputType="textEmailAddress"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content" />
+            android:padding="12dp" />
 
-        <View android:layout_height="12dp" android:layout_width="match_parent"/>
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="12dp" />
 
         <EditText
             android:id="@+id/inputPassword"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/edittext_orange_border"
             android:hint="Password"
             android:inputType="textPassword"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content" />
+            android:padding="12dp" />
 
-        <View android:layout_height="20dp" android:layout_width="match_parent"/>
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="20dp" />
 
         <Button
             android:id="@+id/btnSubmitLogin"
-            android:text="Log in"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content" />
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="8dp"
+            android:backgroundTint="#FF9800"
+            android:padding="12dp"
+            android:text="Log in"
+            android:textAllCaps="false"
+            android:textColor="@android:color/white" />
 
         <TextView
             android:id="@+id/btnGoRegister"
@@ -41,9 +77,10 @@
             android:clickable="true"
             android:focusable="true"
             android:text="Don’t have an account? Sign up"
-            android:textColor="?attr/colorPrimary"
+            android:textColor="#FF9800"
             android:textSize="14sp"
-            />
+            android:textStyle="bold" />
 
     </LinearLayout>
 </ScrollView>
+
