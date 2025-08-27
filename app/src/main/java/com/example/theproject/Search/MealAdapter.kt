@@ -14,8 +14,8 @@ class MealAdapter(private var meals: List<Meal>) :
     RecyclerView.Adapter<MealAdapter.MealViewHolder>() {
 
     class MealViewHolder(view: View) : RecyclerView.ViewHolder(view) {
-        val imgMeal: ImageView = view.findViewById(R.id.ivMeal)
-        val tvMeal: TextView = view.findViewById(R.id.tvMealName)
+        val imgMeal: ImageView = view.findViewById(R.id.mealImage)
+        val tvMeal: TextView = view.findViewById(R.id.mealName)
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): MealViewHolder {

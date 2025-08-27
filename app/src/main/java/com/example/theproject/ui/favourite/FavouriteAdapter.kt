@@ -3,6 +3,7 @@ package com.example.theproject.ui.favourite
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.ImageButton
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
@@ -10,27 +11,34 @@ import com.bumptech.glide.Glide
 import com.example.theproject.R
 import com.example.theproject.data.local.entity.FavoriteMeal
 
-class FavouriteAdapter(private var meals: List<FavoriteMeal>) :
-    RecyclerView.Adapter<FavouriteAdapter.MealViewHolder>() {
+class FavouriteAdapter(
+    private var meals: List<FavoriteMeal>,
+    private val onRemoveClick: (FavoriteMeal) -> Unit
+) : RecyclerView.Adapter<FavouriteAdapter.FavViewHolder>() {
 
-    class MealViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
-        val mealName: TextView = itemView.findViewById(R.id.tvMealName)
-        val mealImage: ImageView = itemView.findViewById(R.id.ivMeal)
+    inner class FavViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
+        val mealImage: ImageView = itemView.findViewById(R.id.mealImage)
+        val mealName: TextView = itemView.findViewById(R.id.mealName)
+        val btnRemove: ImageButton = itemView.findViewById(R.id.btnRemove)
     }
 
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): MealViewHolder {
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): FavViewHolder {
         val view = LayoutInflater.from(parent.context)
-            .inflate(R.layout.item_meal, parent, false)
-        return MealViewHolder(view)
+            .inflate(R.layout.favourite_item, parent, false)
+        return FavViewHolder(view)
     }
 
-    override fun onBindViewHolder(holder: MealViewHolder, position: Int) {
+    override fun onBindViewHolder(holder: FavViewHolder, position: Int) {
         val meal = meals[position]
         holder.mealName.text = meal.strMeal
-        Glide.with(holder.itemView).load(meal.strMealThumb).into(holder.mealImage)
+        Glide.with(holder.itemView.context).load(meal.strMealThumb).into(holder.mealImage)
+
+        holder.btnRemove.setOnClickListener {
+            onRemoveClick(meal)
+        }
     }
 
-    override fun getItemCount() = meals.size
+    override fun getItemCount(): Int = meals.size
 
     fun updateMeals(newMeals: List<FavoriteMeal>) {
         meals = newMeals

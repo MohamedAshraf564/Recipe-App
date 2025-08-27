@@ -1,6 +1,6 @@
 package com.example.theproject.ui.home
 
-import com.example.receiptapp.data.model.MealsItem
+import com.example.theproject.data.model.MealsItem
 
 data class HomeUiModel(
     val singleRandomMeal: MealsItem?,

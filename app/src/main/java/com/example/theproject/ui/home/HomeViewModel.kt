@@ -3,8 +3,8 @@ package com.example.theproject.ui.home
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.receiptapp.data.Repository.MealsRepositoryImpl
-import com.example.receiptapp.data.RetrofitInstance
+import com.example.theproject.data.repository.MealsRepositoryImpl
+import com.example.theproject.data.repository.RetrofitInstance
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.launch

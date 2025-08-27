@@ -1,40 +1,70 @@
 package com.example.theproject.ui.home
 
 import android.os.Bundle
+import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.Button
-import android.widget.TextView
-import androidx.fragment.app.Fragment
+import android.widget.Toast
 import androidx.lifecycle.ViewModelProvider
-import androidx.navigation.NavOptions
 import androidx.navigation.fragment.findNavController
-import com.example.theproject.R
-import com.example.theproject.ui.auth.AuthViewModel
-import com.example.theproject.ui.auth.AuthViewModelFactory
+import com.bumptech.glide.Glide
+import com.example.theproject.databinding.FragmentHomeBinding
 
 class HomeFragment : Fragment() {
 
-    private lateinit var viewModel: AuthViewModel
+    private lateinit var viewModel: HomeViewModel
+    private lateinit var homeBinding: FragmentHomeBinding
+    private val mealsAdapter by lazy { MealsAdapter(emptyList()) }
+    private var randomMealId: String? = null  // store the meal of the day ID
 
-    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
-        val root = inflater.inflate(R.layout.fragment_home, container, false)
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        viewModel = ViewModelProvider(this)[HomeViewModel::class.java]
+    }
 
-        val tvWelcome = root.findViewById<TextView>(R.id.textWelcome)
-        val btnLogout = root.findViewById<Button>(R.id.btnLogout)
+    override fun onCreateView(
+        inflater: LayoutInflater, container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View {
+        homeBinding = FragmentHomeBinding.inflate(inflater, container, false)
+        return homeBinding.root
+    }
 
-        val factory = AuthViewModelFactory(requireContext())
-        viewModel = ViewModelProvider(requireActivity(), factory).get(AuthViewModel::class.java)
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        homeBinding.mealsRecyclerView.adapter = mealsAdapter
+        observeUi()
 
 
+        homeBinding.randomMeal.setOnClickListener {
+            randomMealId?.let { id ->
+                val action = HomeFragmentDirections.actionHomeFragmentToMealDetailsFragment(id)
+                findNavController().navigate(action)
+            }
+        }
+    }
 
-        btnLogout.setOnClickListener {
-            viewModel.logout()
-            val opts = NavOptions.Builder().setPopUpTo(R.id.homeFragment, true).build()
-
+    private fun observeUi() {
+        viewModel.loadingLiveData.observe(viewLifecycleOwner) {
+            Toast.makeText(context, "Loading", Toast.LENGTH_SHORT).show()
         }
 
-        return root
+        viewModel.successLiveData.observe(viewLifecycleOwner) { response ->
+            mealsAdapter.updateList(response.allMeals)
+
+
+            homeBinding.mealName.text = response.singleRandomMeal?.strMeal
+            Glide.with(requireContext())
+                .load(response.singleRandomMeal?.strMealThumb)
+                .into(homeBinding.mealImage)
+
+
+            randomMealId = response.singleRandomMeal?.idMeal
+        }
+
+        viewModel.errorLiveData.observe(viewLifecycleOwner) {
+            Toast.makeText(context, it, Toast.LENGTH_SHORT).show()
+        }
     }
 }
