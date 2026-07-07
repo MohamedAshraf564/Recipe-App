@@ -57,4 +57,5 @@ class AuthViewModel(
 
     fun isAlreadyLoggedIn(): Boolean = prefs.isLoggedIn
     fun currentUsername(): String? = prefs.loggedInUsername
+
 }

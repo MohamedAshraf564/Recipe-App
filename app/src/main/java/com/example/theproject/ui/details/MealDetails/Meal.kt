@@ -1,4 +1,4 @@
-package com.example.theproject.ui.details.pojo
+package com.example.theproject.ui.details.MealDetails
 
 data class Meal(
     val dateModified: Any,

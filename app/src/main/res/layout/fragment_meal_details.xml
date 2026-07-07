@@ -9,14 +9,14 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content">
 
-        <!-- Meal Image -->
+
         <ImageView
             android:id="@+id/mealImage"
             android:layout_width="match_parent"
             android:layout_height="200dp"
             android:scaleType="centerCrop" />
 
-        <!-- Meal name + Favorite button on the right -->
+
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -38,12 +38,12 @@
                 android:id="@+id/btnFavorite"
                 android:layout_width="40dp"
                 android:layout_height="40dp"
-                android:src="@android:drawable/btn_star_big_off"
+                android:src="@drawable/baseline_favorite_24"
                 android:contentDescription="Favorite"
                 android:background="?attr/selectableItemBackgroundBorderless"/>
         </LinearLayout>
 
-        <!-- Ingredients -->
+
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -58,7 +58,7 @@
             android:layout_height="wrap_content"
             android:nestedScrollingEnabled="false"/>
 
-        <!-- Instructions -->
+
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -72,9 +72,22 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:padding="8dp"
-            android:lineSpacingExtra="4dp"/>
+            android:lineSpacingExtra="4dp"
+            android:ellipsize="end"
+            android:maxLines="4"
+        android:scrollHorizontally="false" />
 
-        <!-- YouTube Section -->
+        <TextView
+            android:id="@+id/btnToggleInstructions"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Show More"
+            android:textColor="@android:color/holo_blue_dark"
+            android:padding="8dp"
+            android:textStyle="bold"/>
+
+
+
         <TextView
             android:id="@+id/btnYoutube"
             android:layout_width="wrap_content"
@@ -84,12 +97,11 @@
             android:paddingTop="16dp"
             android:textStyle="bold"/>
 
-        <!-- Placeholder for YouTube Player -->
-        <FrameLayout
-            android:id="@+id/youtubePlayerContainer"
+
+        <com.pierfrancescosoffritti.androidyoutubeplayer.core.player.views.YouTubePlayerView
+            android:id="@+id/youtubePlayerView"
             android:layout_width="match_parent"
             android:layout_height="200dp"
-            android:layout_marginTop="8dp"
-            android:background="@android:color/darker_gray" />
+            android:layout_marginTop="8dp" />
     </LinearLayout>
 </ScrollView>

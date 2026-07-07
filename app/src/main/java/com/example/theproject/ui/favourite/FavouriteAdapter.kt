@@ -1,5 +1,6 @@
 package com.example.theproject.ui.favourite
 
+import android.app.AlertDialog
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -13,7 +14,8 @@ import com.example.theproject.data.local.entity.FavoriteMeal
 
 class FavouriteAdapter(
     private var meals: List<FavoriteMeal>,
-    private val onRemoveClick: (FavoriteMeal) -> Unit
+    private val onRemoveClick: (FavoriteMeal) -> Unit,
+    private val onMealClick: (FavoriteMeal) -> Unit
 ) : RecyclerView.Adapter<FavouriteAdapter.FavViewHolder>() {
 
     inner class FavViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
@@ -34,7 +36,18 @@ class FavouriteAdapter(
         Glide.with(holder.itemView.context).load(meal.strMealThumb).into(holder.mealImage)
 
         holder.btnRemove.setOnClickListener {
-            onRemoveClick(meal)
+            AlertDialog.Builder(holder.itemView.context)
+                .setTitle("Delete Meal")
+                .setMessage("Are you sure you want to delete this meal?")
+                .setPositiveButton("Yes") { _, _ ->
+                    onRemoveClick(meal)
+                }
+                .setNegativeButton("No", null)
+                .show()
+        }
+
+        holder.itemView.setOnClickListener {
+            onMealClick(meal)
         }
     }
 

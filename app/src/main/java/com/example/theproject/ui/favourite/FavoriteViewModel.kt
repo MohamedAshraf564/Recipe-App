@@ -1,14 +1,15 @@
-package com.example.theproject.data.local
+package com.example.theproject.viewmodel
 
 import android.content.Context
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.theproject.data.local.AppDatabase
 import com.example.theproject.data.local.entity.FavoriteMeal
 import com.example.theproject.data.repository.FavoriteRepository
 import kotlinx.coroutines.launch
 
-class FavoriteViewModel (private val repository: FavoriteRepository) : ViewModel() {
+class FavoriteViewModel(private val repository: FavoriteRepository) : ViewModel() {
 
     val allFavorites: LiveData<List<FavoriteMeal>> = repository.getAllFavorites()
 
@@ -20,10 +21,12 @@ class FavoriteViewModel (private val repository: FavoriteRepository) : ViewModel
         repository.deleteFavorite(mealId)
     }
 
+
+
     companion object {
         fun create(context: Context): FavoriteViewModel {
-            val dao = AppDatabase.getInstance(context).favoriteMealDao()
-            val repository = FavoriteRepository(dao)
+            val userDao = AppDatabase.getInstance(context).UserDao()
+            val repository = FavoriteRepository(userDao)
             return FavoriteViewModel(repository)
         }
     }

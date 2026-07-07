@@ -22,4 +22,7 @@
     <string name="ingredient">Ingredient:</string>
     <string name="country">Country:</string>
     <string name="ingredients">Ingredients:</string>
+    <string name="logout1" />
+    <string name="favorite_meal" />
+    <string name="hello_chef" />
 </resources>

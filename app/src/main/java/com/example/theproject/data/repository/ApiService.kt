@@ -2,7 +2,7 @@ package com.example.theproject.data.repository
 
 import com.example.theproject.data.model.AllMealsResponse
 import com.example.theproject.data.model.SingleRandomMealResponse
-import com.example.theproject.ui.details.pojo.Details
+import com.example.theproject.ui.details.MealDetails.Details
 
 
 import retrofit2.http.GET

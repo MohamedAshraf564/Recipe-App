@@ -2,16 +2,18 @@ package com.example.theproject.data.repository
 
 import android.content.Context
 import com.example.theproject.data.local.AppDatabase
+import com.example.theproject.data.local.dao.UserDao
 import com.example.theproject.data.local.entity.UserEntity
 import com.example.theproject.util.Pbkdf2Utils
-import kotlin.Result
 
 class UserRepository(context: Context) {
-    private val userDao = AppDatabase.getInstance(context).userDao()
+    private val userDao: UserDao = AppDatabase.getInstance(context).UserDao()
 
     suspend fun register(username: String, email: String, rawPassword: String): Result<Unit> {
-        if (userDao.getByEmail(email) != null) return Result.failure(IllegalStateException("Email already used"))
-        if (userDao.getByUsername(username) != null) return Result.failure(IllegalStateException("Username already used"))
+        if (userDao.getUserByEmail(email) != null)
+            return Result.failure(IllegalStateException("Email already used"))
+        if (userDao.getUserByUsername(username) != null)
+            return Result.failure(IllegalStateException("Username already used"))
 
         val salt = Pbkdf2Utils.generateSalt()
         val hashB64 = Pbkdf2Utils.hashBase64(rawPassword, salt)
@@ -24,18 +26,18 @@ class UserRepository(context: Context) {
             passwordSalt = saltB64
         )
 
-        userDao.insert(entity)
+        userDao.insertUser(entity)
         return Result.success(Unit)
     }
 
     suspend fun login(email: String, rawPassword: String): Result<UserEntity> {
-        val user = userDao.getByEmail(email) ?: return Result.failure(IllegalArgumentException("User not found"))
+        val user = userDao.getUserByEmail(email) ?: return Result.failure(IllegalArgumentException("User not found"))
         val salt = Pbkdf2Utils.fromBase64(user.passwordSalt)
         val candidateHash = Pbkdf2Utils.hashBase64(rawPassword, salt)
         return if (candidateHash == user.passwordHash) Result.success(user)
         else Result.failure(IllegalArgumentException("Invalid credentials"))
     }
 
-    suspend fun getUserByEmail(email: String): UserEntity? = userDao.getByEmail(email)
-    suspend fun getUserById(id: Int): UserEntity? = userDao.getById(id)
+    suspend fun getUserByEmail(email: String) = userDao.getUserByEmail(email)
+    suspend fun getUserById(id: Int) = userDao.getUserById(id)
 }

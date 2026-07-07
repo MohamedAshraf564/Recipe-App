@@ -6,6 +6,16 @@
     android:layout_height="match_parent"
     android:fitsSystemWindows="true">
 
+
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbar"
+
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:background="@color/orange"
+        android:titleTextColor="@android:color/white"
+        app:titleCentered="true" />
+
     <fragment
         android:id="@+id/nav_host_fragment"
         android:name="androidx.navigation.fragment.NavHostFragment"
